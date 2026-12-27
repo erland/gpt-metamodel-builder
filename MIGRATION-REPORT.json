@@ -1,0 +1,125 @@
+{
+  "source_commit": "4164ca68c9580d51fba51084c06dd1a4cd0a29fb",
+  "engine_version": "1.7.1",
+  "candidate_project_version": "1.5.0",
+  "canonical_build_upgrade": {
+    "status": "built_pending_host_acceptance",
+    "stage": "canonical_distribution_build",
+    "runtime_target_upgrade": {
+      "status": "upgraded",
+      "runtime_target_contract": 2,
+      "analysis_review_required": true
+    },
+    "archives": [
+      "metamodel-builder-chat-1.5.0.zip",
+      "metamodel-builder-claude-plugin-1.5.0.zip",
+      "metamodel-builder-claude-project-1.5.0.zip",
+      "metamodel-builder-claude-skills-1.5.0.zip",
+      "metamodel-builder-engine-1.5.0.zip",
+      "metamodel-builder-opencode-1.5.0.zip",
+      "metamodel-builder-plugin-1.5.0.zip",
+      "metamodel-builder-project-1.5.0.zip"
+    ],
+    "artifacts": {
+      "status": "verified_build_only",
+      "plugin": "structurally_verified",
+      "plugin_skills": [
+        "skills/dokumentation/SKILL.md",
+        "skills/kallanpassning/SKILL.md",
+        "skills/metamodellering/SKILL.md",
+        "skills/sparx-ea/SKILL.md"
+      ],
+      "engine_archive": "metamodel-builder-engine-1.5.0.zip"
+    },
+    "plugin_repair": {
+      "status": "already_declared",
+      "skill_count": 4
+    },
+    "engine_recovery": {
+      "status": "already_declared"
+    },
+    "runtime_parity_status": "structural_build_only",
+    "release_ready": false
+  },
+  "engine_migration": {
+    "engine_required": true,
+    "engine_status": "offline_selftest_pass",
+    "existing_engine_package": {
+      "detected": false,
+      "packager_scripts": [],
+      "archives": [],
+      "manifests": [],
+      "canonical_format_detected": false,
+      "project_specific_format_detected": false,
+      "comparison": "no_existing_package_evidence",
+      "integrity_verified": false,
+      "executable_verified": false,
+      "migration_automatic": false
+    },
+    "engine_configuration_present": true,
+    "engine_selftest_verified": true,
+    "plugin_repair_status": "rebuilt_structurally_verified",
+    "runtime_parity_status": "structural_and_selected_offline_execution_verified",
+    "automatic_plugin_repair": false,
+    "automatic_engine_activation": false,
+    "release_ready": false
+  },
+  "verification": {
+    "canonical_engine_selftest": "PASS",
+    "canonical_lint": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "project_regression_gates": 87,
+    "project_regression": "PASS",
+    "six_runtime_contracts": "PASS",
+    "archive_validation": "PASS",
+    "generated_delivery": "PASS",
+    "mmp_skill_direct_execution": [
+      "plugin",
+      "claude-skills",
+      "claude-plugin",
+      "opencode"
+    ],
+    "domain_engine_selftest": {
+      "status": "PASS",
+      "checks": 13
+    },
+    "host_acceptance": "not tested",
+    "sparx_ea_import": "not tested",
+    "github_actions": "not run",
+    "mmp_1_1_conformance": "partial_no_go"
+  },
+  "migration_steps": [
+    {
+      "id": "inventory",
+      "title": "Inventera källprojekt",
+      "status": "completed"
+    },
+    {
+      "id": "model",
+      "title": "Granska projektmodell och runtime-mappning",
+      "status": "completed"
+    },
+    {
+      "id": "engine",
+      "title": "Bedöm och installera kanonisk byggmotor",
+      "status": "completed"
+    },
+    {
+      "id": "distributions",
+      "title": "Bygg och kontrollera aktiverade distributioner",
+      "status": "completed"
+    },
+    {
+      "id": "hygiene",
+      "title": "Uppdatera dokumentation och granska äldre filer",
+      "status": "completed"
+    },
+    {
+      "id": "release",
+      "title": "Slutverifiera runtime och release",
+      "status": "local_verification_pass_host_acceptance_pending"
+    }
+  ]
+}

@@ -38,7 +38,7 @@ Sätt miljövariabeln `PRODUCENTVERSION` till den faktiska versionen av Metamode
 
 ## Distributioner
 
-Metamodel Builder använder den versionslåsta distributionsmotorn **GPT Byggaren 1.6.33**. Releaseflödet bygger ett projektpaket samt fem runtime-distributioner:
+Metamodel Builder använder den versionslåsta distributionsmotorn **GPT Byggaren 1.7.1**. Releaseflödet bygger ett projektpaket samt sex runtime-distributioner:
 
 | Distribution | Användning |
 | --- | --- |
@@ -46,6 +46,7 @@ Metamodel Builder använder den versionslåsta distributionsmotorn **GPT Byggare
 | OpenAI Plugin | Skills-first-distribution i ChatGPT |
 | Claude Project | Projektmiljö i Claude |
 | Claude Skills | Skill-baserad användning i Claude |
+| Claude Plugin | Installerbar plugin; starta med /metamodel-builder:start |
 | OpenCode | Runtime för OpenCode |
 
 Därutöver skapas en **domänmotor**, `metamodel-builder-engine-<VERSION>.zip`, och **MMP Specification Kit**. Någon Custom GPT-distribution byggs inte längre.
@@ -88,7 +89,7 @@ CI kontrollerar bland annat canonical schema/semantik, Sparx-mappning, MMP-manif
 
 ## Release och versioner
 
-Vid publicering av en GitHub-release med tagg `v<VERSION>` använder `.github/workflows/release.yml` **GPT Byggaren 1.6.33** för att bygga och verifiera Metamodel Builders distributioner. Flödet bygger också det versionsstyrda MMP Specification Kit, kontrollerar paketinnehåll och lägger till ZIP-filen och SHA-256-kontrollsummor bland releaseartefakterna.
+Vid publicering av en GitHub-release med tagg `v<VERSION>` använder `.github/workflows/release.yml` **GPT Byggaren 1.7.1** för att bygga och verifiera Metamodel Builders distributioner. Flödet bygger också det versionsstyrda MMP Specification Kit, kontrollerar paketinnehåll och lägger till ZIP-filen och SHA-256-kontrollsummor bland releaseartefakterna.
 
 **Tre olika versioner förekommer och ska inte blandas ihop:**
 

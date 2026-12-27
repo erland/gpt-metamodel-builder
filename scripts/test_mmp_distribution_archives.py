@@ -32,7 +32,7 @@ def runtime(path: Path):
         skill=z.read("skills/metamodellering/SKILL.md").decode("utf-8")
         assert "MMP" in skill and "Engine" in skill, f"{path.name}: handoff instructions absent"
         contract=json.loads(z.read("runtime-contract.json"))
-        assert contract.get("runtime_id") in ("openai_plugin","claude_skills")
+        assert contract.get("runtime_id") in ("openai_plugin","claude_skills","claude_plugin")
 
 
 def engine(path: Path):
@@ -57,6 +57,7 @@ def main():
     args=ap.parse_args()
     runtime(only(args.dist,"plugin"))
     runtime(only(args.dist,"claude-skills"))
+    runtime(only(args.dist,"claude-plugin"))
     engine(only(args.dist,"engine"))
     print("PASS: MMP runtime archives contain both scripts; Engine contains checksummed support and test suite")
 

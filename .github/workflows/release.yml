@@ -16,6 +16,8 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,37 +43,40 @@ jobs:
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]] || { echo "Invalid release version"; exit 1; }
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
       - name: Run domain regression gates
-        run: python scripts/run_ci.py --project-root . --reports-dir dist/ci-reports
+        run: python scripts/run_ci.py --project-root . --reports-dir "$RUNNER_TEMP/ci-reports"
       - name: Download and verify pinned original engine
         shell: bash
         run: |
           set -euo pipefail
           curl --fail --location --retry 3 \
-            --output /tmp/gpt-byggaren-engine-1.6.33.zip \
-            https://github.com/erland/gpt-byggaren/releases/download/v1.6.33/gpt-byggaren-engine-1.6.33.zip
-          echo "9638ce2b9300423ace6c055ef824284154788d9d8e6e54459f875fe56ff69885  /tmp/gpt-byggaren-engine-1.6.33.zip" | sha256sum --check
+            --output /tmp/gpt-byggaren-engine-1.7.1.zip \
+            https://github.com/erland/gpt-byggaren/releases/download/v1.7.1/gpt-byggaren-engine-1.7.1.zip
+          echo "cb26023ee000660a1bbbc26c66fa7b1aa042dfcb4a2dc8aee0246d6a726bdba1  /tmp/gpt-byggaren-engine-1.7.1.zip" | sha256sum --check
           mkdir -p /tmp/gpt-byggaren-engine
-          python -m zipfile -e /tmp/gpt-byggaren-engine-1.6.33.zip /tmp/gpt-byggaren-engine
+          python -m zipfile -e /tmp/gpt-byggaren-engine-1.7.1.zip /tmp/gpt-byggaren-engine
       - name: Self-test original engine
         run: |
           python /tmp/gpt-byggaren-engine/scripts/selftest_distribution_engine.py --source /tmp/gpt-byggaren-engine --output "$RUNNER_TEMP/engine-selftest.json"
       - name: Install canonical engine
         run: |
-          python /tmp/gpt-byggaren-engine/scripts/install_distribution_engine.py --source /tmp/gpt-byggaren-engine --project-root .
+          python /tmp/gpt-byggaren-engine/scripts/install_distribution_engine.py --source /tmp/gpt-byggaren-engine --project-root . --require-current-targets
       - name: Lint, build and validate canonical distributions
         shell: bash
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           set -euo pipefail
+          PYTHONDONTWRITEBYTECODE=1 python /tmp/gpt-byggaren-engine/scripts/lint_gpt_project.py --project-root .
           python scripts/lint_gpt_project.py --project-root .
           python scripts/build_distributions.py --project-root . --version "$VERSION"
           python scripts/validate_distributions.py --project-root .
+          python scripts/validate_generated_delivery.py --project-root . --dist-dir dist --require-current-targets
           test -s dist/metamodel-builder-engine-*.zip
           mkdir -p "$RUNNER_TEMP/metamodel-domain-engine"
           python -m zipfile -e dist/metamodel-builder-engine-*.zip "$RUNNER_TEMP/metamodel-domain-engine"
           python "$RUNNER_TEMP/metamodel-domain-engine/scripts/selftest_metamodel_engine.py" --json-out "$RUNNER_TEMP/metamodel-engine-selftest.json"
           python scripts/test_runtime_archive_parity.py --dist dist
+          python scripts/test_six_runtime_contracts.py --dist dist
           python scripts/test_mmp_distribution_archives.py --dist dist
           python scripts/test_mmp_skill_direct_execution.py --dist dist
           # Preserve the historical 1.1.0 kit (MMP format 1.0.0).
@@ -102,7 +107,7 @@ jobs:
               ]:
                   subprocess.run([sys.executable, 'scripts/'+script, flag, str(base/target)], check=True)
           PY
-          for runtime in project chat claude-project claude-skills opencode plugin; do
+          for runtime in project chat claude-project claude-skills claude-plugin opencode plugin; do
             test -s "dist/metamodel-builder-${runtime}-${VERSION}.zip"
           done
           test -s "$MMP_KIT_PATH"
