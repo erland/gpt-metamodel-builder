@@ -23,7 +23,7 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--dist",type=Path,default=Path("dist"))
     args=ap.parse_args()
-    for runtime in ("plugin","claude-skills","opencode"):
+    for runtime in ("plugin","claude-skills","claude-plugin","opencode"):
         archives=list(args.dist.glob(f"metamodel-builder-{runtime}-*.zip"))
         assert len(archives)==1,archives
         with tempfile.TemporaryDirectory() as td:

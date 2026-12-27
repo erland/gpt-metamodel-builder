@@ -451,3 +451,7 @@ Definition of done:
 Det tidigare 19-stegsprojektet är slutfört; denna sektion avser ett separat, ej färdigställt formatspår. Se [MMP 1.1-kravplanen](mmp-1-1-archimate-gap-plan.md) för befintliga CORE-001–014, nya **CORE-015** (exakta relationskombinationer) och **CORE-016** (typade relationers ändpunkter), prioritering, spårbarhet och ArchiMate 3.2-acceptansfall.
 
 **Nuvarande gate:** PARTIAL / NO-GO för full MMP 1.1-konformitet. Nästa utvecklingssteg är design- och kompatibilitetsbeslut, inte release. Befintligt MMP 1.0.0-kontrakt och Specification Kit 1.1.0 ska inte förväxlas.
+
+## Maintenance: GPT Byggaren 1.7.1
+
+Distributionsmigrering till sex mål, separat från pågående MMP 1.1-arbete. Se [migrationschecklista](migration-gpt-byggaren-1.7.1.md).

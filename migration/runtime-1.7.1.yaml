@@ -1,0 +1,67 @@
+schema_version: 1
+migration:
+  engine_version: 1.7.1
+  source: docs/migration-gpt-byggaren-1.7.1.md
+  phase: runtime_contract
+  status: migrated
+  legacy_build_active: false
+  note: Six canonical targets; host acceptance remains pending.
+runtimes:
+  chat:
+    runtime_id: chatgpt_chat
+    runtime_key: chat_zip
+    builder: chat
+    artifact_type: chat_zip
+    enabled: true
+  plugin:
+    runtime_id: openai_plugin
+    runtime_key: plugin
+    builder: plugin
+    artifact_type: plugin_zip
+    enabled: true
+    requirements:
+    - persistent_workspace
+    - python_execution
+  claude_project:
+    runtime_id: claude_project
+    runtime_key: claude
+    builder: claude
+    artifact_type: claude_project_zip
+    enabled: true
+    requirements:
+    - file_exchange
+  claude_skills:
+    runtime_id: claude_skills
+    runtime_key: claude
+    builder: claude_skills
+    artifact_type: claude_skills_zip
+    enabled: true
+    requirements:
+    - skill_resource_packaging
+  opencode:
+    runtime_id: opencode
+    runtime_key: opencode
+    builder: opencode
+    artifact_type: opencode_zip
+    enabled: true
+    requirements:
+    - local_workspace
+    - python_execution
+  claude_plugin:
+    runtime_id: claude_plugin
+    runtime_key: claude_plugin
+    builder: claude_plugin
+    artifact_type: claude_plugin_zip
+    enabled: true
+    requirements:
+    - skill_resource_packaging
+    - python_execution
+    - persistent_workspace
+disabled:
+- chatgpt_custom
+preserve:
+  project_state: project-status.yaml
+  tool_contract: tools.tools
+  canonical_core: canonical/core.md
+  skill_definitions: skills.definitions
+  manual_external_gate: Sparx EA import

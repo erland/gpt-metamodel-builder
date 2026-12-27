@@ -37,8 +37,10 @@ state:
   overall: warning
   blocking_issues: []
   warnings:
-  - MMP 1.1 är ett separat pågående arbetsområde (PARTIAL/NO-GO); ursprungliga 19 steg är klara men full 1.1-konformitet har inte styrkts.
-  - MMP v1 har automatiserat verifierad export, import och paketering, men extern runtimeacceptans samt full avancerad semantisk täckning är fortfarande PARTIAL.
+  - MMP 1.1 är ett separat pågående arbetsområde (PARTIAL/NO-GO); ursprungliga 19
+    steg är klara men full 1.1-konformitet har inte styrkts.
+  - MMP v1 har automatiserat verifierad export, import och paketering, men extern
+    runtimeacceptans samt full avancerad semantisk täckning är fortfarande PARTIAL.
   - Constraint-validering v1 exekverar inte full OCL eller fri naturlig text.
   - Manuell importverifiering i Sparx Enterprise Architect är definierad som testfixture
     men kan inte köras i denna miljö; kör den inför release eller när EA finns tillgängligt.
@@ -46,15 +48,17 @@ state:
     ursprunglig designintention.
   - Toolbox-gruppering och exakt viewpoint-innehåll kan vara approximativa vid reverse
     engineering från MDG XML.
-  - Custom GPT har funktionell kärnparitet men lokala validators/generatorer är inte
-    inbäddade exekverbara verktyg; Data Analysis används som runtime-fallback.
   - Release pipeline is implemented and automatically validated; manual Sparx EA import
     verification remains an explicit external release gate when EA is available.
-  - "OpenAI Plugin är equivalent_runtime_dependent: full deterministisk parity kräver persistent writable workspace och kompatibel code execution från hosten."
+  - 'OpenAI Plugin är equivalent_runtime_dependent: full deterministisk parity kräver
+    persistent writable workspace och kompatibel code execution från hosten.'
+  - Claude Plugin är paketerad; faktisk host-acceptans och Sparx EA-import återstår.
 next_step:
   recommended: mmp-11-tag-bound-final-acceptance
   title: Verify tagged Specification Kit 1.2.0 candidate release artifact
-  reason: The limited MMP 1.1 profile contract and multi-profile package tests are implemented; reproducible kit build exists. Final tagged artifact verification and explicit release authorization are pending.
+  reason: The limited MMP 1.1 profile contract and multi-profile package tests are
+    implemented; reproducible kit build exists. Final tagged artifact verification
+    and explicit release authorization are pending.
 resume:
   supported: true
   required_files:
@@ -64,10 +68,9 @@ resume:
   - STATUS.md
   - PROJECT.md
   human_readable_status: Ursprungliga 19 steg är avslutade. MMP 1.1 är ett separat
-    pågående arbetsområde med PARTIAL/NO-GO. Nästa åtgärd är att besluta om
-    versions-/profilkontrakt och design för CORE-015/016. Manuell Sparx EA-import
-    återstår fortfarande som extern gate för MDG.
-
+    pågående arbetsområde med PARTIAL/NO-GO. Nästa åtgärd är att besluta om versions-/profilkontrakt
+    och design för CORE-015/016. Manuell Sparx EA-import återstår fortfarande som
+    extern gate för MDG.
 mmp_1_1_workstream:
   status: release_candidate_preparation
   conformance: partial_no_go

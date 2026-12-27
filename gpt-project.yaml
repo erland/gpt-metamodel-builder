@@ -54,7 +54,8 @@ analysis:
       activate_by_default: true
     - runtime_id: claude_project
       suitability: equivalent_runtime_dependent
-      rationale: Canonical kontrakt projiceras till Claude Projects; deterministiska verktyg kräver Python-exekvering.
+      rationale: Canonical kontrakt projiceras till Claude Projects; deterministiska
+        verktyg kräver Python-exekvering.
       activate_by_default: true
     - runtime_id: claude_skills
       suitability: equivalent_runtime_dependent
@@ -67,7 +68,14 @@ analysis:
       activate_by_default: true
     - runtime_id: openai_plugin
       suitability: equivalent_runtime_dependent
-      rationale: Skills-first runtime kan bära canonical modell, state och deterministiska verktygsresurser när hosten erbjuder persistent writable workspace och kompatibel code execution.
+      rationale: Skills-first runtime kan bära canonical modell, state och deterministiska
+        verktygsresurser när hosten erbjuder persistent writable workspace och kompatibel
+        code execution.
+      activate_by_default: true
+    - runtime_id: claude_plugin
+      suitability: reduced
+      rationale: Strukturellt paketerad; faktisk Skill-aktivering, persistent workspace
+        och Python-exekvering måste verifieras i Claude.
       activate_by_default: true
   capabilities:
     web: recommended
@@ -154,7 +162,8 @@ skills:
     assets: []
   - id: sparx-ea
     name: Sparx EA MDG
-    description: Importera, mappa, generera och validera Sparx Enterprise Architect MDG.
+    description: Importera, mappa, generera och validera Sparx Enterprise Architect
+      MDG.
     source: canonical/skills/sparx-ea/behavior.md
     references:
     - docs/sparx-ea-mapping-v1.md
@@ -379,6 +388,7 @@ workspace_state:
     opencode: workspace_file
     claude_project: conversation_or_file
     openai_plugin: workspace_file
+    claude_plugin: conversation_or_file
 tools:
   contract_version: 1
   schema: schemas/tool-contract.schema.json
@@ -534,6 +544,12 @@ runtime:
       shell: recommended
       sparx_ea: external_manual_verification
       mcp_required_for_script_resources: false
+  claude_plugin:
+    enabled: true
+    role: peer_distribution
+    mode: claude_plugin
+    templates:
+      readme: templates/README.claude-plugin.md.tpl
 runtime_parity:
   registered_runtimes:
   - chatgpt_chat
@@ -541,14 +557,16 @@ runtime_parity:
   - claude_project
   - opencode
   - openai_plugin
+  - claude_plugin
   active_runtimes:
   - chatgpt_chat
   - claude_project
   - claude_skills
   - opencode
   - openai_plugin
+  - claude_plugin
   policy: docs/runtime-parity-v1.md
-  validator: scripts/validate_runtime_parity.py
+  validator: scripts/test_six_runtime_contracts.py
   required_equal_contracts:
   - capabilities
   - artifacts
@@ -563,6 +581,7 @@ build:
   build_claude_skills_zip: true
   build_opencode_zip: true
   build_plugin_zip: true
+  build_claude_plugin_zip: true
 build_system:
   targets:
   - project
@@ -571,6 +590,7 @@ build_system:
   - claude_skills
   - opencode
   - plugin
+  - claude_plugin
   runtime_targets:
     chat:
       runtime_id: chatgpt_chat
@@ -602,6 +622,13 @@ build_system:
       builder: plugin
       artifact_type: plugin_zip
       filename_pattern: <project-id>-plugin-<version>.zip
+    claude_plugin:
+      builder: claude_plugin
+      runtime_key: claude_plugin
+      runtime_id: claude_plugin
+      artifact_type: claude_plugin_zip
+      filename_pattern: <project-id>-claude-plugin-<version>.zip
+  runtime_target_contract: 2
 testing:
   model_compatibility_dir: evals/model-compatibility
 ci:
@@ -630,5 +657,6 @@ release:
     - runtime_parity_report
     - release_manifest
     - sha256sums
+    - claude_plugin_zip
     manual_gate: Sparx EA import fixture must be executed when an EA environment is
       available; automation must not claim it passed otherwise.
